@@ -67,7 +67,6 @@ cosmos/
 │  ├─ apple-touch-icon.png    180×180 touch icon
 │  ├─ og.jpg                  1200×630 social preview card
 │  ├─ _headers                Security + cache headers (Cloudflare Pages)
-│  ├─ _redirects              SPA fallback to index.html
 │  ├─ robots.txt              Crawler permissions + sitemap
 │  ├─ sitemap.xml             Canonical URL sitemap
 │  └─ images/                 12 local WebP photographs (3.2 MB)
@@ -152,19 +151,19 @@ The Vitest suite covers the search ranking and overlay behaviour, formatters, th
 
 - **Live site:** <https://cosmos-c5k.pages.dev/> — Cloudflare Pages, free plan, no Functions, no environment variables, no runtime backend.
 - **Source code:** <https://github.com/Bumbelbomba/COSMOS> — public GitHub repository, branch `main`.
-- **Project:** Cloudflare Pages project `cosmos`, production branch `main`. The live build is currently deployed by direct upload of the static `dist/` output.
-- **Redeploy via direct upload:** `npm run build && npx wrangler pages deploy dist --project-name=cosmos --branch=main`
-- **Cloudflare Pages Git build settings (when the GitHub repo is connected in the Pages dashboard):**
+- **Project:** Cloudflare Pages project `cosmos`, production branch `main`, connected to the GitHub repository `Bumbelbomba/COSMOS`. Pushes to `main` trigger an automatic build and production deployment; pull requests and other branches can create preview deployments.
+- **Manual redeploy (fallback):** `npm run build && npx wrangler pages deploy dist --project-name=cosmos --branch=main`
+- **Cloudflare Pages Git build settings:**
   - Repository: `Bumbelbomba/COSMOS`, production branch `main`
-  - Framework preset: `None` (or `Vite` — build command and output directory are what matter)
+  - Framework preset: `None` (build command and output directory are set explicitly)
   - Build command: `npm run build`
   - Build output directory: `dist`
   - Root directory: `/`
-  - Node.js version: `22` (set `NODE_VERSION=22` in the Pages project environment variables; `.nvmrc` is also included)
-  - Environment variables: none
+  - Node.js version: `22` (detected automatically from `.nvmrc`; `NODE_VERSION=22` is also set for production and preview)
+  - Environment variables: `NODE_VERSION=22`; no secrets or runtime config
 - **Production files copied from `public/`:**
   - `_headers` — CSP (`default-src 'self'`, `font-src 'self' data:`, inline styles allowed for React/Framer Motion), HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; immutable one-year caching for hashed `/assets/*`, one-week caching for `/images/*`.
-  - `_redirects` — `/* /index.html 200` SPA fallback (the site is a single scrolling document, so deep links simply return the app shell).
+  - SPA routing — the site is a single scrolling document with no top-level `404.html`, so Cloudflare Pages automatically serves `index.html` for unknown paths (a navigation to `/some/deep-link` returns the app shell). No `_redirects` file is needed; the earlier `/* /index.html 200` rule was ignored by Pages as an infinite loop and has been removed.
   - `robots.txt` + `sitemap.xml` — point to the production URL.
   - `og.jpg` + `apple-touch-icon.png` — social preview and touch icon.
 - **Metadata in `index.html`:** title, description, canonical URL, Open Graph, Twitter `summary_large_image`, robots, theme color, SVG favicon, preloaded hero image.
