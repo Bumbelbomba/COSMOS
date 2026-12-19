@@ -1,0 +1,367 @@
+/* ------------------------------------------------------------------
+   CSS-rendered worlds — no raster textures, crisp at any size.
+   Every body shares .body and layers its own gradient palette.
+   ------------------------------------------------------------------ */
+
+.body {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 30% 26%, transparent 26%, rgba(0, 0, 0, 0.5) 82%, rgba(0, 0, 0, 0.86) 100%);
+  pointer-events: none;
+}
+
+/* Sun — glowing plasma sphere */
+.body--sun {
+  background:
+    radial-gradient(circle at 34% 30%, #fffce8 0%, #ffe39a 18%, #ffb449 44%, #f07a1d 72%, #a63c07 100%);
+  box-shadow:
+    0 0 24px rgba(255, 182, 80, 0.75),
+    0 0 70px rgba(255, 148, 48, 0.45),
+    0 0 160px rgba(255, 120, 30, 0.28);
+}
+.body--sun::after {
+  background:
+    radial-gradient(circle at 42% 40%, rgba(255, 248, 214, 0.35) 0%, transparent 46%),
+    radial-gradient(circle at 30% 26%, transparent 40%, rgba(150, 46, 6, 0.35) 86%, rgba(72, 18, 0, 0.6) 100%);
+}
+
+.body--sun-large {
+  box-shadow:
+    0 0 40px rgba(255, 186, 84, 0.8),
+    0 0 110px rgba(255, 150, 50, 0.5),
+    0 0 240px rgba(255, 118, 28, 0.3);
+}
+
+/* Mercury — cratered grey rock */
+.body--mercury {
+  background:
+    radial-gradient(circle at 62% 58%, rgba(66, 62, 58, 0.55) 0 5%, transparent 6%),
+    radial-gradient(circle at 44% 68%, rgba(86, 80, 74, 0.5) 0 7%, transparent 8%),
+    radial-gradient(circle at 28% 46%, rgba(212, 205, 194, 0.4) 0 4%, transparent 5%),
+    radial-gradient(circle at 70% 30%, rgba(70, 66, 62, 0.45) 0 4%, transparent 5%),
+    radial-gradient(circle at 52% 22%, rgba(196, 188, 176, 0.35) 0 3%, transparent 4%),
+    radial-gradient(circle at 34% 30%, #d6cfc4 0%, #a59d92 32%, #726b64 62%, #3a3633 100%);
+}
+
+/* Venus — sulfuric cloud decks */
+.body--venus {
+  background:
+    repeating-linear-gradient(172deg, rgba(255, 240, 205, 0.22) 0 4%, transparent 4% 9%, rgba(130, 88, 40, 0.16) 9% 13%, transparent 13% 19%),
+    radial-gradient(ellipse at 36% 30%, #ffe8b8 0%, #e7bc7e 34%, #bd8950 62%, #7c542e 86%, #3a2513 100%);
+}
+
+/* Earth — oceans, continents, weather */
+.body--earth {
+  background:
+    radial-gradient(ellipse 20% 12% at 66% 30%, rgba(255, 255, 255, 0.72) 0%, transparent 100%),
+    radial-gradient(ellipse 26% 10% at 40% 66%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(ellipse 14% 20% at 30% 40%, #4c9a5c 0%, #2f7249 60%, transparent 62%),
+    radial-gradient(ellipse 18% 15% at 62% 58%, #7c8f4a 0%, #4a7a43 55%, transparent 58%),
+    radial-gradient(ellipse 10% 9% at 52% 72%, #557f45 0%, transparent 62%),
+    radial-gradient(ellipse 30% 15% at 78% 38%, rgba(190, 226, 255, 0.35) 0%, transparent 70%),
+    radial-gradient(circle at 34% 30%, #8fd0ff 0%, #3b8fe0 24%, #1c5cb0 56%, #0d3474 84%, #071c44 100%);
+}
+
+/* Mars — rust, basalt, polar frost */
+.body--mars {
+  background:
+    radial-gradient(ellipse 22% 9% at 50% 7%, rgba(255, 244, 230, 0.85) 0%, transparent 100%),
+    radial-gradient(ellipse 26% 12% at 34% 60%, rgba(92, 40, 24, 0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 16% 10% at 66% 38%, rgba(112, 50, 28, 0.45) 0%, transparent 100%),
+    radial-gradient(circle at 34% 30%, #ffb284 0%, #e2703e 30%, #b3441f 60%, #701f0d 86%, #3a0f06 100%);
+}
+
+/* Jupiter — zones, belts and the Great Red Spot */
+.body--jupiter {
+  background:
+    radial-gradient(ellipse 12% 8% at 67% 63%, #e2664a 0%, #b63c2a 55%, rgba(140, 50, 36, 0.45) 75%, transparent 82%),
+    radial-gradient(ellipse 9% 4% at 28% 34%, rgba(255, 244, 222, 0.55) 0%, transparent 100%),
+    linear-gradient(
+      180deg,
+      #d8c3a4 0%,
+      #b58f6a 9%,
+      #ead7b8 18%,
+      #c69366 27%,
+      #f0e0c4 36%,
+      #b77a52 46%,
+      #edd7b4 55%,
+      #c78d61 65%,
+      #f1dfc0 74%,
+      #b0815f 84%,
+      #dcc4a2 93%,
+      #9d7a5c 100%
+    );
+}
+.body--jupiter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(178deg, rgba(80, 45, 25, 0.12) 0 2px, transparent 2px 11px);
+  mix-blend-mode: multiply;
+}
+
+/* Saturn — pale butterscotch bands */
+.body--saturn {
+  background:
+    radial-gradient(ellipse 18% 6% at 52% 22%, rgba(255, 246, 220, 0.5) 0%, transparent 100%),
+    linear-gradient(
+      180deg,
+      #e3cfa4 0%,
+      #cdb382 12%,
+      #f0e0ba 26%,
+      #d8bf8f 40%,
+      #f4e6c4 54%,
+      #d2b683 68%,
+      #ead8b0 82%,
+      #b99a6a 94%,
+      #977a50 100%
+    );
+}
+
+/* Uranus — tilted, hazy cyan */
+.body--uranus {
+  background:
+    radial-gradient(ellipse at 36% 30%, #e6ffff 0%, #9ce6ec 26%, #62c3d2 52%, #378ba6 78%, #1c4d68 100%);
+}
+.body--uranus::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(96deg, transparent 0%, rgba(255, 255, 255, 0.14) 48%, transparent 52%);
+}
+
+/* Neptune — deep cobalt with a dark storm */
+.body--neptune {
+  background:
+    radial-gradient(ellipse 16% 10% at 63% 58%, #102a78 0%, rgba(16, 42, 120, 0.55) 55%, transparent 76%),
+    radial-gradient(ellipse 30% 8% at 40% 26%, rgba(210, 232, 255, 0.35) 0%, transparent 100%),
+    radial-gradient(ellipse at 36% 30%, #86b4ff 0%, #3e73f0 30%, #2149b8 58%, #122a7a 84%, #081643 100%);
+}
+
+/* Saturn's rings: an ellipse split into back and front halves. */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 224%;
+  height: 66%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(214, 190, 146, 0.16) 54%,
+    rgba(240, 220, 178, 0.62) 60%,
+    rgba(178, 150, 108, 0.32) 66%,
+    rgba(20, 18, 26, 0.5) 68.5%,
+    rgba(234, 212, 170, 0.55) 74%,
+    rgba(190, 164, 122, 0.3) 84%,
+    rgba(234, 214, 176, 0.42) 88%,
+    transparent 92%
+  );
+  transform: translate(-50%, -50%) rotate(-19deg);
+}
+
+.ring--back {
+  clip-path: inset(0 0 50% 0);
+  z-index: 0;
+}
+
+.ring--front {
+  clip-path: inset(50% 0 0 0);
+  z-index: 2;
+}
+
+.ringed-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.ringed-body > .body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Orrery (schematic planetary model)
+   ------------------------------------------------------------------ */
+
+@keyframes orrery-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orrery-counter {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orrery-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.orrery-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--radius) * 2%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(170, 192, 255, 0.12);
+  pointer-events: none;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.orrery-orbit--active {
+  border-color: rgba(230, 197, 140, 0.5);
+  box-shadow: 0 0 24px -6px rgba(230, 197, 140, 0.35), inset 0 0 24px -10px rgba(230, 197, 140, 0.3);
+}
+
+.orrery-arm {
+  position: absolute;
+  inset: 0;
+  animation: orrery-spin var(--dur, 30s) linear infinite;
+  animation-delay: calc(var(--dur, 30s) * var(--offset, 0) * -1);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.orrery-token {
+  position: absolute;
+  left: calc(50% + (var(--radius) * 1%));
+  top: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.orrery-arm--active .orrery-token {
+  z-index: 5;
+}
+
+.orrery-spinner {
+  animation: orrery-counter var(--dur, 30s) linear infinite;
+  animation-delay: inherit;
+  display: grid;
+  place-items: center;
+}
+
+.orrery-map--paused .orrery-arm,
+.orrery-map--paused .orrery-spinner,
+.orrery-map:hover .orrery-arm,
+.orrery-map:hover .orrery-spinner {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orrery-map:hover .orrery-arm,
+  .orrery-map:hover .orrery-spinner {
+    animation-play-state: paused;
+  }
+}
+
+.orrery-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.12));
+}
+
+.orrery-body:hover,
+.orrery-body:focus-visible {
+  filter: drop-shadow(0 0 10px rgba(246, 223, 178, 0.85));
+}
+
+.orrery-body--selected {
+  filter: drop-shadow(0 0 9px rgba(246, 223, 178, 0.95)) drop-shadow(0 0 20px rgba(230, 197, 140, 0.55));
+}
+
+.orrery-ping {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 223, 178, 0.65);
+  animation: cosmos-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes cosmos-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.orrery-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.orrery-sun::before {
+  content: '';
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 70, 0.38) 0%, rgba(255, 140, 50, 0.12) 42%, transparent 70%);
+  animation: cosmos-glow 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.orrery-sun:hover,
+.orrery-sun:focus-visible {
+  filter: brightness(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orrery-arm,
+  .orrery-spinner,
+  .orrery-sun::before,
+  .orrery-ping {
+    animation: none !important;
+  }
+}
