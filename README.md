@@ -149,7 +149,7 @@ The Vitest suite covers the search ranking and overlay behaviour, formatters, th
 
 ## Deployment
 
-- **Live site:** <https://cosmos-c5k.pages.dev/> — Cloudflare Pages, free plan, no Functions, no environment variables, no runtime backend.
+- **Live site:** <https://cosmos-c5k.pages.dev/> — Cloudflare Pages, free plan, no Functions, no runtime environment variables, no backend.
 - **Source code:** <https://github.com/Bumbelbomba/COSMOS> — public GitHub repository, branch `main`.
 - **Project:** Cloudflare Pages project `cosmos`, production branch `main`, connected to the GitHub repository `Bumbelbomba/COSMOS`. Pushes to `main` trigger an automatic build and production deployment; pull requests and other branches can create preview deployments.
 - **Manual redeploy (fallback):** `npm run build && npx wrangler pages deploy dist --project-name=cosmos --branch=main`
@@ -167,6 +167,7 @@ The Vitest suite covers the search ranking and overlay behaviour, formatters, th
   - `robots.txt` + `sitemap.xml` — point to the production URL.
   - `og.jpg` + `apple-touch-icon.png` — social preview and touch icon.
 - **Metadata in `index.html`:** title, description, canonical URL, Open Graph, Twitter `summary_large_image`, robots, theme color, SVG favicon, preloaded hero image.
+- **Deployment verification (2026-12-19):** a push to `main` triggered a `github:push` production build that succeeded; the live URL returned HTTP 200 with the security headers, deep-link SPA fallback and immutable asset caching, and passed Playwright checks at desktop, mobile and reduced-motion settings (0 console errors, 0 failed requests, 0 broken images).
 
 ## Known caveats
 
