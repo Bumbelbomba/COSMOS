@@ -151,9 +151,11 @@ The Vitest suite covers the search ranking and overlay behaviour, formatters, th
 ## Deployment
 
 - **Live site:** <https://cosmos-c5k.pages.dev/> — Cloudflare Pages, free plan, no Functions, no environment variables, no runtime backend.
-- **Project:** Cloudflare Pages project `cosmos`, production branch `main`, direct upload of the static `dist/` build.
-- **Redeploy:** `npm run build && npx wrangler pages deploy dist --project-name=cosmos --branch=main`
-- **Cloudflare Pages Git build settings (if connected to GitHub):**
+- **Source code:** <https://github.com/Bumbelbomba/COSMOS> — public GitHub repository, branch `main`.
+- **Project:** Cloudflare Pages project `cosmos`, production branch `main`. The live build is currently deployed by direct upload of the static `dist/` output.
+- **Redeploy via direct upload:** `npm run build && npx wrangler pages deploy dist --project-name=cosmos --branch=main`
+- **Cloudflare Pages Git build settings (when the GitHub repo is connected in the Pages dashboard):**
+  - Repository: `Bumbelbomba/COSMOS`, production branch `main`
   - Framework preset: `None` (or `Vite` — build command and output directory are what matter)
   - Build command: `npm run build`
   - Build output directory: `dist`
